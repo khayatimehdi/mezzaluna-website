@@ -1,13 +1,156 @@
 <!doctype html>
-<html lang="en">
+<html lang="fr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mezzaluna</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#171715">
+<title>La Pizzeria — Commande en ligne</title>
+<style>
+:root{--ink:#191916;--cream:#f7f0df;--paper:#fffaf0;--red:#d93825;--olive:#46512b;--muted:#777466;--line:#ded6c5}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+a{color:inherit;text-decoration:none}button,select,input{font:inherit}
+.topbar{background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:17px max(5vw,22px);position:sticky;top:0;z-index:10}
+.brand{font-family:Georgia,serif;font-size:25px;font-weight:bold;letter-spacing:1px}.brand span{color:#e24a32}
+nav{display:flex;gap:25px;align-items:center;font-size:12px;text-transform:uppercase;letter-spacing:1.5px}
+nav a:hover{color:#f16a50}.cart-pill{background:var(--red);padding:11px 16px;border-radius:30px;color:white;font-weight:bold}
+.hero{min-height:570px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:35px;padding:58px max(7vw,24px);background:radial-gradient(circle at 18% 30%,#fff8e8 0,#f7f0df 60%,#eee4cf 100%);overflow:hidden}
+.eyebrow{color:var(--red);font-size:12px;letter-spacing:3px;text-transform:uppercase;font-weight:bold}
+h1{font-family:Impact,'Arial Narrow',sans-serif;text-transform:uppercase;font-size:clamp(55px,7vw,100px);line-height:.88;letter-spacing:-2px;margin:20px 0}
+h1 em{color:var(--red);font-style:normal}.hero p{font-size:17px;line-height:1.65;max-width:460px;color:#514e43}
+.actions{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}.btn{border:0;border-radius:30px;padding:15px 23px;background:var(--red);color:#fff;font-size:12px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;cursor:pointer;box-shadow:0 7px 18px #c33b292e}.btn.secondary{background:transparent;color:var(--ink);border:1px solid var(--ink);box-shadow:none}
+.hero-photo{position:relative}.hero-photo img{width:100%;height:430px;object-fit:cover;border:12px solid #fff8ea;box-shadow:0 22px 50px #2b211c30;transform:rotate(2deg);border-radius:4px}
+.ticker{background:var(--red);color:white;white-space:nowrap;overflow:hidden;padding:14px 0;font-family:Impact,sans-serif;font-size:18px;letter-spacing:1px}
+.ticker div{min-width:max-content;animation:move 28s linear infinite}@keyframes move{to{transform:translateX(-30%)}}
+.section{padding:72px max(5vw,22px)}.section-head{text-align:center;margin:0 auto 35px}.section-head h2{font-family:Georgia,serif;font-size:clamp(35px,5vw,54px);margin:8px 0}.section-head p{color:var(--muted)}
+.tabs{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin:28px auto 34px}.tab{border:1px solid var(--line);background:transparent;border-radius:30px;padding:12px 19px;cursor:pointer;font-weight:bold;color:#565344}.tab.active,.tab:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.menu-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:1250px;margin:auto}
+.product{background:var(--paper);border:1px solid var(--line);padding:22px;border-radius:5px;display:flex;flex-direction:column;min-height:220px;box-shadow:0 6px 18px #2a241008}
+.product h3{font-family:Georgia,serif;font-size:23px;margin:0 0 8px}.product p{color:#6b675a;line-height:1.45;font-size:14px;margin:0 0 16px;flex:1}
+.product-bottom{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.price{font-weight:800;color:var(--olive);font-size:18px}.price small{font-size:11px;color:var(--muted);font-weight:normal}
+.add{border:0;background:var(--olive);color:white;border-radius:25px;padding:10px 15px;cursor:pointer;font-weight:bold;font-size:12px}.add:hover{background:var(--red)}
+.variant{border:1px solid var(--line);background:white;border-radius:5px;padding:8px;max-width:100%;margin-bottom:12px}
+.extras{background:#20201c;color:white}.extras .section-head p{color:#c6c0b0}.extras .product{background:#292923;border-color:#48483b}.extras .product h3{color:#fff}.extras .product p{color:#c6c0b0}.extras .price{color:#d4dcae}
+.order-section{background:#e9dfca;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.order-copy h2{font: bold clamp(35px,5vw,54px) Georgia,serif;margin:10px 0}.order-copy p{line-height:1.7;color:#615d50}
+.cartbox{background:var(--paper);padding:25px;border:1px solid var(--line);border-radius:7px}
+.cartbox h3{font: bold 27px Georgia,serif;margin:0 0 18px}.cart-line{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:11px 0;font-size:14px}.cart-line button{border:0;background:none;color:var(--red);cursor:pointer;font-weight:bold}.total{display:flex;justify-content:space-between;font-size:21px;font-weight:bold;padding:20px 0}
+.field{width:100%;border:1px solid var(--line);background:#fff;padding:13px;border-radius:4px;margin:6px 0 12px}.cartbox label{font-size:12px;font-weight:bold;text-transform:uppercase;letter-spacing:1px}
+.empty{color:var(--muted);font-size:14px;padding:12px 0}.footer{background:var(--ink);color:#e8e0d0;padding:34px max(5vw,22px);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.footer small{color:#aaa391}
+@media(max-width:800px){nav{gap:12px;font-size:10px}.hero{grid-template-columns:1fr;padding-top:48px}.hero-photo img{height:330px}.menu-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.order-section{grid-template-columns:1fr}}
+@media(max-width:540px){.topbar{padding:14px 17px}.brand{font-size:21px}nav a:not(.cart-pill){display:none}.hero{min-height:auto}.hero-photo img{height:260px}.menu-grid{grid-template-columns:1fr}.section{padding:52px 17px}.product{min-height:190px}}
+</style>
 </head>
 <body>
-  <main>
-    <h1>Mezzaluna</h1>
-  </main>
-</body>
-</html>
+<header class="topbar">
+  <a class="brand" href="#">LA <span>PIZZERIA</span></a>
+  <nav><a href="#menu">Menu</a><a href="#extras">Suppléments</a><a href="#commande">Commander</a><a class="cart-pill" href="#commande">Panier <span id="cart-count">0</span></a></nav>
+</header>
+<main>
+<section class="hero">
+ <div><div class="eyebrow">Pizza • Burger • Panuzzo • Makloub</div>
+  <h1>Le goût<br>du <em>vrai</em><br>plaisir.</h1>
+  <p>Des recettes généreuses, des ingrédients savoureux et votre menu préféré à portée de clic. Choisissez, ajoutez au panier et préparez votre commande.</p>
+  <div class="actions"><a class="btn" href="#menu">Découvrir le menu</a><a class="btn secondary" href="#commande">Commander</a></div>
+ </div>
+ <div class="hero-photo"><img src="assets/pizza-hero.jpg" alt="Pizza artisanale sur une planche en bois"></div>
+</section>
+<div class="ticker"><div>  • PÂTE FRAÎCHE • INGRÉDIENTS GÉNÉREUX • PIZZA • BURGER • PANUZZO • MAKLOUB • PÂTE FRAÎCHE • INGRÉDIENTS GÉNÉREUX • PIZZA • BURGER • PANUZZO • MAKLOUB • </div></div>
+<section class="section" id="menu">
+ <div class="section-head"><div class="eyebrow">Nos spécialités</div><h2>Choisissez votre bonheur</h2><p>Retrouvez les recettes et les prix de votre menu.</p></div>
+ <div class="tabs" id="tabs">
+  <button class="tab active" data-cat="Pizza">Pizzas</button><button class="tab" data-cat="Burger">Burgers</button><button class="tab" data-cat="Panuzzo">Panuzzo</button><button class="tab" data-cat="Makloub">Makloub</button>
+ </div>
+ <div class="menu-grid" id="products"></div>
+</section>
+<section class="section extras" id="extras">
+ <div class="section-head"><div class="eyebrow">Personnalisez</div><h2>Suppléments & boissons</h2><p>Ajoutez une touche en plus à votre commande.</p></div>
+ <div class="menu-grid" id="extra-products"></div>
+</section>
+<section class="section order-section" id="commande">
+ <div class="order-copy"><div class="eyebrow">C'est presque prêt</div><h2>Votre commande,<br>en quelques clics.</h2><p>Ajoutez vos produits au panier, indiquez vos coordonnées et préparez votre commande. Vous pourrez ensuite nous la transmettre par WhatsApp ou nous contacter par téléphone.</p><p><strong>Téléphone : 55 011 078</strong></p></div>
+ <div class="cartbox"><h3>Votre panier</h3><div id="cart-lines"><div class="empty">Votre panier est encore vide.</div></div><div class="total"><span>Total</span><span id="total">0</span></div>
+ <label for="customer">Votre nom</label><input class="field" id="customer" placeholder="Nom et prénom">
+ <label for="address">Adresse / retrait</label><input class="field" id="address" placeholder="Adresse de livraison ou retrait">
+ <label for="note">Note (facultatif)</label><input class="field" id="note" placeholder="Instructions pour la commande">
+ <button class="btn" style="width:100%" id="send-order">Préparer ma commande</button><p id="order-hint" class="empty">Le panier est une démonstration côté site. La réception et le suivi des commandes nécessitent une configuration supplémentaire.</p>
+ </div>
+</section>
+</main>
+<footer class="footer"><div><div class="brand">LA <span>PIZZERIA</span></div><small>Le goût du vrai plaisir.</small></div><div>Commandes : <strong>55 011 078</strong><br><small>Adresse et horaires à compléter</small></div><small>© <span id="year"></span> La Pizzeria</small></footer>
+<script>
+const menu = {
+ Pizza:[
+ ["Margherita","Sauce tomate, mozzarella",[10.5,13.5]],
+ ["Pepperoni","Sauce tomate, mozzarella, pepperoni",[13.5,16.5]],
+ ["Végétarienne","Sauce tomate, mozzarella, courgettes, aubergines, tomate, artichauts, oignon, poivron, champignon",[13.5,16.5]],
+ ["Neptune","Sauce tomate, mozzarella, thon, olives vertes",[14.5,17.5]],
+ ["Anchois","Sauce tomate, mozzarella, anchois",[14.5,17.5]],
+ ["Capricciosa","Sauce tomate, mozzarella, jambon fumé, olives vertes, champignons, artichauts",[15.5,18.5]],
+ ["Poulet champignon","Sauce tomate, mozzarella, poulet grillé, champignon",[15.5,18.5]],
+ ["Viande hachée","Sauce tomate, mozzarella, viande hachée, artichauts",[17.5,22.5]],
+ ["Parmigiana","Mozzarella, viande hachée, parmesan, aubergines",[21.5,26.5]],
+ ["4 Fromage","Sauce tomate, mozzarella, parmesan, gruyère, gorgonzola",[23.5,28.5]]
+ ],
+ Burger:[
+ ["Burger poulet","Poulet grillé, fromage, laitue, tomate, mayonnaise, ketchup, sauce barbecue, bacon, frites",{"Cheddar":14.5,"Gruyère":17.5}],
+ ["Burger poulet panée","Poulet pané, fromage, laitue, tomate, mayonnaise, ketchup, sauce barbecue, bacon, frites",{"Cheddar":16.5,"Gruyère":19.5}],
+ ["Burger viande","Viande hachée, fromage, laitue, tomate, mayonnaise, ketchup, sauce barbecue, bacon, frites",{"Cheddar":18.5,"Gruyère":20.5}],
+ ["Double viande","Double viande hachée, fromage, laitue, tomate, mayonnaise, ketchup, sauce barbecue, bacon, frites",{"Cheddar":26.5,"Gruyère":31.5}]
+ ],
+ Panuzzo:[
+ ["Poulet grillé","Poulet grillé, fromage, crudités, mayonnaise, ketchup, sauce barbecue, à l'ail, frites",{"Mozzarella":14.5,"Gruyère":17.5}],
+ ["Poulet pané","Poulet grillé, fromage, crudités, mayonnaise, ketchup, sauce barbecue, à l'ail, frites",{"Mozzarella":15.5,"Gruyère":18.5}],
+ ["Cordon bleu","Cordon bleu, fromage, crudités, mayonnaise, ketchup, sauce à l'ail et frites",{"Mozzarella":16.5,"Gruyère":19.5}],
+ ["Viande hachée","Viande hachée, fromage, crudités, mayonnaise, ketchup, à l'ail et frites",{"Mozzarella":16.5,"Gruyère":19.5}]
+ ],
+ Makloub:[
+ ["Thon","Mozzarella, thon, crudités, mayonnaise, ketchup, sauce à l'ail et frites",{"Classique":10.5}],
+ ["Poulet grillé","Mozzarella, poulet grillé, crudités, mayonnaise, ketchup, sauce à l'ail et frites",{"Classique":11.5}],
+ ["Poulet pané","Mozzarella, poulet pané, crudités, mayonnaise, ketchup, sauce à l'ail et frites",{"Classique":12.5}],
+ ["Viande hachée","Mozzarella, viande hachée, tomate, crudités, mayonnaise, ketchup, à l'ail et frites",{"Classique":13.5}]
+ ]
+};
+const extras=[
+ ["Thon","Supplément",3.5],["Jambon fumé","Supplément",3.5],["Pepperoni","Supplément",3.5],["Champignon","Supplément",3.5],["Mozzarella","Supplément",3.5],["Gruyère, parmesan","Supplément",4.5],
+ ["Soda canette","Boisson",2.5],["Eau 1.5L","Boisson",2.5],["Eau 1L","Boisson",2],["Eau 0.5L","Boisson",1.5]
+];
+let cart=[];let active="Pizza";
+const fmt=n=>Number(n).toFixed(1).replace(/\.0$/,"");
+function renderMenu(){
+ document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.cat===active));
+ const grid=document.getElementById("products");grid.innerHTML="";
+ menu[active].forEach((p,i)=>{
+  const options=Array.isArray(p[2])?{"M":p[2][0],"L":p[2][1]}:p[2];
+  const keys=Object.keys(options);
+  const card=document.createElement("article");card.className="product";
+  const select=keys.length>1?`<select class="variant" aria-label="Choisir une option">${keys.map(k=>`<option value="${k}">${k} — ${fmt(options[k])}</option>`).join("")}</select>`:`<div class="price">${fmt(options[keys[0]])}</div>`;
+  card.innerHTML=`<h3>${p[0]}</h3><p>${p[1]}</p>${select}<div class="product-bottom"><span class="price">${keys.length>1?`À partir de ${fmt(options[keys[0]])}`:""}</span><button class="add">+ Ajouter</button></div>`;
+  card.querySelector(".add").onclick=()=>{const key=keys.length>1?card.querySelector("select").value:keys[0];add(p[0],key,options[key]);};
+  if(keys.length>1)card.querySelector("select").onchange=e=>card.querySelector(".product-bottom .price").textContent=fmt(options[e.target.value]);
+  grid.appendChild(card);
+ });
+}
+function renderExtras(){const grid=document.getElementById("extra-products");extras.forEach(p=>{const c=document.createElement("article");c.className="product";c.innerHTML=`<h3>${p[0]}</h3><p>${p[1]}</p><div class="product-bottom"><span class="price">${fmt(p[2])}</span><button class="add">+ Ajouter</button></div>`;c.querySelector("button").onclick=()=>add(p[0],p[1],p[2]);grid.appendChild(c);});}
+function add(name,option,price){cart.push({name,option,price});renderCart();document.getElementById("commande").scrollIntoView({behavior:"smooth",block:"nearest"});}
+function renderCart(){
+ document.getElementById("cart-count").textContent=cart.length;
+ const lines=document.getElementById("cart-lines");lines.innerHTML="";
+ if(!cart.length)lines.innerHTML='<div class="empty">Votre panier est encore vide.</div>';
+ cart.forEach((p,i)=>{const row=document.createElement("div");row.className="cart-line";row.innerHTML=`<span>${p.name} <small>(${p.option})</small></span><span>${fmt(p.price)} <button aria-label="Supprimer">×</button></span>`;row.querySelector("button").onclick=()=>{cart.splice(i,1);renderCart()};lines.appendChild(row);});
+ document.getElementById("total").textContent=fmt(cart.reduce((s,p)=>s+p.price,0));
+}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{active=b.dataset.cat;renderMenu()});
+document.getElementById("send-order").onclick=()=>{
+ if(!cart.length){alert("Ajoutez au moins un produit à votre panier.");return;}
+ const name=document.getElementById("customer").value.trim(),address=document.getElementById("address").value.trim(),note=document.getElementById("note").value.trim();
+ if(!name||!address){alert("Merci d'indiquer votre nom et votre adresse ou le retrait.");return;}
+ const total=cart.reduce((s,p)=>s+p.price,0);
+ const msg=`Bonjour, je souhaite passer cette commande :\n\n${cart.map(p=>`• ${p.name} (${p.option}) — ${fmt(p.price)}`).join("\n")}\n\nTotal : ${fmt(total)}\nNom : ${name}\nAdresse / retrait : ${address}\nNote : ${note||"Aucune"}`;
+ document.getElementById("order-hint").textContent="Votre commande est prête. Vérifiez le numéro WhatsApp avant la mise en ligne.";
+ window.open("https://wa.me/21655011078?text="+encodeURIComponent(msg),"_blank");
+};
+document.getElementById("year").textContent=new Date().getFullYear();
+renderMenu();renderExtras();renderCart();
+</script>
+</body></html>
